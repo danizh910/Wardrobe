@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
       ${DEFAULT_USER_ID}, ${blob.url}, ${analysis.kategorie}, ${analysis.subtyp},
       ${analysis.farbe}, ${analysis.farbfamilie}, ${analysis.muster},
       ${analysis.material}, ${analysis.formalitaet}, ${analysis.waermegrad},
-      ${analysis.saison}
+      ${analysis.saison}::text[]
     )
     returning *
   `) as Item[];

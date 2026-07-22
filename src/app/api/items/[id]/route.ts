@@ -20,7 +20,7 @@ export async function PATCH(
       material = ${body.material ?? null},
       formalitaet = ${body.formalitaet ?? null},
       waermegrad = ${body.waermegrad ?? null},
-      saison = ${body.saison ?? null},
+      saison = ${body.saison ?? null}::text[],
       notizen = ${body.notizen ?? null}
     where id = ${id} and user_id = ${DEFAULT_USER_ID}
     returning *
