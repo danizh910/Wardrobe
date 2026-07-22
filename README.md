@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wardrobe
 
-## Getting Started
+Digitaler Kleiderschrank: Kleidungsstuecke fotografieren, Hintergrund
+automatisch entfernen, per Gemini erkennen lassen und darauf basierend
+Outfit-Vorschlaege inkl. Wetter/Anlass bekommen.
 
-First, run the development server:
+Single-User-MVP ohne Auth (`user_id = 'default'` fest verdrahtet).
+
+## Stack
+
+- Next.js 16 (App Router, TypeScript), Tailwind CSS
+- Neon (Serverless Postgres) ueber `@neondatabase/serverless`, rohes SQL, keine ORM
+- Vercel Blob fuer Bilder
+- `@imgly/background-removal` (client-seitig, WASM)
+- Google Gemini (`gemini-2.5-flash`) ueber `@google/genai`
+- Open-Meteo fuer Wetterdaten (kein API-Key noetig)
+
+## Setup
+
+```bash
+npm install
+cp .env.local.example .env.local
+```
+
+`.env.local` ausfuellen:
+
+| Variable | Beschreibung |
+|---|---|
+| `DATABASE_URL` | Neon-Connection-String (Neon-Dashboard → Connection Details) |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob Read/Write Token (Vercel-Projekt → Storage → Blob) |
+| `GEMINI_API_KEY` | API-Key aus Google AI Studio |
+| `NEXT_PUBLIC_DEFAULT_LAT` / `NEXT_PUBLIC_DEFAULT_LON` | Standardkoordinaten fuer die Wetterabfrage (default: Zuerich) |
+
+### Migration ausfuehren
+
+Die Migration liegt als reine SQL-Datei in `migrations/001_init.sql`. Gegen die
+Neon-Datenbank ausfuehren, z.B. mit `psql`:
+
+```bash
+psql "$DATABASE_URL" -f migrations/001_init.sql
+```
+
+Alternativ ueber die "SQL Editor"-Ansicht im Neon-Dashboard den Inhalt der
+Datei einfuegen und ausfuehren.
+
+### Dev-Server starten
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) oeffnen. Ohne gesetzte
+`DATABASE_URL`/`BLOB_READ_WRITE_TOKEN`/`GEMINI_API_KEY` schlagen die
+jeweiligen Routen mit einer klaren Fehlermeldung fehl, der Rest der App
+bleibt lauffaehig.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Screens
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/erfassen` — Foto aufnehmen, Hintergrund wird im Browser entfernt,
+  Gemini erkennt Kategorie/Farbe/Material etc., Ergebnis editierbar speichern.
+- `/` — Kleiderschrank-Grid nach Kategorie, mit Filterpills, Detailansicht
+  zum Bearbeiten/Loeschen.
+- `/vorschlag` — Anlass waehlen, aktuelles Wetter wird geladen, 3
+  Outfit-Vorschlaege als Bild-Collage mit Begruendung und 👍/👎-Feedback.
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ueber Vercel, verbunden mit diesem GitHub-Repo. Die Env-Vars aus
+`.env.local.example` muessen im Vercel-Projekt unter Settings → Environment
+Variables ebenfalls gesetzt werden.
