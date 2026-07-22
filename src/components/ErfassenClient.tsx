@@ -111,17 +111,19 @@ export default function ErfassenClient() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col gap-4 p-4">
-      <h1 className="text-xl font-semibold">Kleidungsstueck erfassen</h1>
+      <h1 className="font-technical text-lg font-bold uppercase tracking-wide">
+        Add to Archive
+      </h1>
       {savedCount > 0 && (
-        <p className="text-sm text-green-600 dark:text-green-400">
+        <p className="font-technical text-xs uppercase text-accent">
           {savedCount} Teil{savedCount === 1 ? "" : "e"} in dieser Session gespeichert.
         </p>
       )}
 
       {stage === "idle" && (
-        <label className="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-black/15 dark:border-white/20 p-10 text-center cursor-pointer">
+        <label className="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border bg-card p-10 text-center cursor-pointer">
           <span className="text-4xl">📷</span>
-          <span className="font-medium">Foto aufnehmen</span>
+          <span className="font-technical text-sm uppercase">Foto aufnehmen</span>
           <input
             ref={fileInputRef}
             type="file"
@@ -137,16 +139,18 @@ export default function ErfassenClient() {
       )}
 
       {previewUrl && (stage !== "idle") && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={previewUrl}
-          alt="Vorschau"
-          className="mx-auto max-h-80 rounded-xl bg-[conic-gradient(#e5e5e5_0_25%,#fff_0_50%)] bg-[length:20px_20px] object-contain"
-        />
+        <div className="bg-checker mx-auto rounded-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={previewUrl}
+            alt="Vorschau"
+            className="mx-auto max-h-80 object-contain"
+          />
+        </div>
       )}
 
       {(stage === "removing-bg" || stage === "analyzing") && (
-        <p className="text-center text-sm text-black/60 dark:text-white/60">
+        <p className="font-technical text-center text-xs uppercase text-muted">
           {stage === "removing-bg"
             ? "Hintergrund wird entfernt…"
             : "Kleidungsstueck wird erkannt…"}
@@ -154,11 +158,11 @@ export default function ErfassenClient() {
       )}
 
       {stage === "error" && (
-        <div className="flex flex-col gap-3 rounded-xl border border-red-300 bg-red-50 dark:bg-red-950/30 p-4">
-          <p className="text-sm text-red-700 dark:text-red-300">{errorMsg}</p>
+        <div className="flex flex-col gap-3 rounded-xl border border-red-400 bg-card p-4">
+          <p className="text-sm text-red-500">{errorMsg}</p>
           <button
             onClick={reset}
-            className="rounded-lg bg-foreground text-background px-4 py-2 text-sm font-medium"
+            className="rounded-lg bg-accent text-white px-4 py-2 text-sm font-medium"
           >
             Erneut versuchen
           </button>
@@ -171,13 +175,13 @@ export default function ErfassenClient() {
           <div className="flex gap-3">
             <button
               onClick={handleDiscard}
-              className="flex-1 rounded-lg border border-black/15 dark:border-white/20 px-4 py-2 text-sm font-medium"
+              className="flex-1 rounded-lg border border-border px-4 py-2 text-sm font-medium"
             >
               Verwerfen
             </button>
             <button
               onClick={handleSave}
-              className="flex-1 rounded-lg bg-foreground text-background px-4 py-2 text-sm font-medium"
+              className="flex-1 rounded-lg bg-accent text-white px-4 py-2 text-sm font-medium"
             >
               Speichern
             </button>
@@ -186,7 +190,7 @@ export default function ErfassenClient() {
       )}
 
       {stage === "saving" && (
-        <p className="text-center text-sm text-black/60 dark:text-white/60">
+        <p className="font-technical text-center text-xs uppercase text-muted">
           Wird gespeichert…
         </p>
       )}

@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e4e4e6;
+  --foreground: #111113;
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --border-color: rgba(17, 17, 19, 0.14);
+  --accent: #ff4500;
+  --muted: rgba(17, 17, 19, 0.55);
+  --checker: conic-gradient(#e4e4e6 0 25%, #ffffff 0 50%, #e4e4e6 0 75%, #ffffff 0);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border-color);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #111113;
+    --foreground: #efefec;
+    --card: #1b1b1e;
+    --card-foreground: #efefec;
+    --border-color: rgba(239, 239, 236, 0.14);
+    --muted: rgba(239, 239, 236, 0.55);
+    --checker: conic-gradient(#1b1b1e 0 25%, #2a2a2e 0 50%, #1b1b1e 0 75%, #2a2a2e 0);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-technical {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.bg-checker {
+  background-image: var(--checker);
+  background-size: 16px 16px;
 }

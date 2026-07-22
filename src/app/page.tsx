@@ -14,7 +14,9 @@ export default async function HomePage() {
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 p-4">
-      <h1 className="mb-4 text-xl font-semibold">Mein Kleiderschrank</h1>
+      <h1 className="font-technical mb-4 text-lg font-bold uppercase tracking-wide">
+        Archive Collection
+      </h1>
       <KleiderschrankGrid initialItems={items} />
     </main>
   );

@@ -45,9 +45,9 @@ export function ItemForm({
   return (
     <div className="flex flex-col gap-4">
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Kategorie</span>
+        <span className="font-technical text-xs uppercase text-muted">Kategorie</span>
         <select
-          className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+          className="rounded-lg border border-border bg-transparent px-3 py-2"
           value={value.kategorie}
           onChange={(e) => set("kategorie", e.target.value as Kategorie)}
         >
@@ -60,9 +60,9 @@ export function ItemForm({
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Subtyp</span>
+        <span className="font-technical text-xs uppercase text-muted">Subtyp</span>
         <input
-          className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+          className="rounded-lg border border-border bg-transparent px-3 py-2"
           value={value.subtyp}
           onChange={(e) => set("subtyp", e.target.value)}
           placeholder="z.B. Hemd, Chino, Sneaker"
@@ -71,18 +71,18 @@ export function ItemForm({
 
       <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">Farbe</span>
+          <span className="font-technical text-xs uppercase text-muted">Farbe</span>
           <input
-            className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+            className="rounded-lg border border-border bg-transparent px-3 py-2"
             value={value.farbe}
             onChange={(e) => set("farbe", e.target.value)}
           />
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">Farbfamilie</span>
+          <span className="font-technical text-xs uppercase text-muted">Farbfamilie</span>
           <select
-            className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+            className="rounded-lg border border-border bg-transparent px-3 py-2"
             value={value.farbfamilie}
             onChange={(e) => set("farbfamilie", e.target.value as Farbfamilie)}
           >
@@ -97,9 +97,9 @@ export function ItemForm({
 
       <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">Muster</span>
+          <span className="font-technical text-xs uppercase text-muted">Muster</span>
           <select
-            className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+            className="rounded-lg border border-border bg-transparent px-3 py-2"
             value={value.muster}
             onChange={(e) => set("muster", e.target.value as Muster)}
           >
@@ -112,9 +112,9 @@ export function ItemForm({
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">Material</span>
+          <span className="font-technical text-xs uppercase text-muted">Material</span>
           <input
-            className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+            className="rounded-lg border border-border bg-transparent px-3 py-2"
             value={value.material}
             onChange={(e) => set("material", e.target.value)}
           />
@@ -122,7 +122,7 @@ export function ItemForm({
       </div>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">
+        <span className="font-technical text-xs uppercase text-muted">
           Formalitaet: {value.formalitaet} (1 = Sport, 5 = Anzug)
         </span>
         <input
@@ -135,7 +135,7 @@ export function ItemForm({
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">
+        <span className="font-technical text-xs uppercase text-muted">
           Waermegrad: {value.waermegrad} (1 = Hochsommer, 5 = Winter)
         </span>
         <input
@@ -148,7 +148,7 @@ export function ItemForm({
       </label>
 
       <div className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Saison</span>
+        <span className="font-technical text-xs uppercase text-muted">Saison</span>
         <div className="flex flex-wrap gap-2">
           {SAISONS.map((s) => (
             <button
@@ -157,8 +157,8 @@ export function ItemForm({
               onClick={() => toggleSaison(s)}
               className={`rounded-full px-3 py-1 text-sm border ${
                 value.saison.includes(s)
-                  ? "bg-foreground text-background border-foreground"
-                  : "border-black/10 dark:border-white/15"
+                  ? "bg-accent text-white border-accent"
+                  : "border-border"
               }`}
             >
               {s}
@@ -168,9 +168,9 @@ export function ItemForm({
       </div>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Notizen</span>
+        <span className="font-technical text-xs uppercase text-muted">Notizen</span>
         <textarea
-          className="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-3 py-2"
+          className="rounded-lg border border-border bg-transparent px-3 py-2"
           value={value.notizen}
           onChange={(e) => set("notizen", e.target.value)}
           rows={2}
