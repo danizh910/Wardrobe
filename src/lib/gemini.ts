@@ -23,6 +23,9 @@ function getClient() {
 }
 
 class RateLimitError extends Error {}
+class GeminiUnavailableError extends Error {}
+
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503]);
 
 async function withBackoff<T>(fn: () => Promise<T>, retries = 4): Promise<T> {
   let attempt = 0;
@@ -33,11 +36,16 @@ async function withBackoff<T>(fn: () => Promise<T>, retries = 4): Promise<T> {
       const status =
         (err as { status?: number; response?: { status?: number } })?.status ??
         (err as { response?: { status?: number } })?.response?.status;
-      const isRateLimit = status === 429;
-      if (!isRateLimit || attempt >= retries) {
-        if (isRateLimit) {
+      const isRetryable = typeof status === "number" && RETRYABLE_STATUS.has(status);
+      if (!isRetryable || attempt >= retries) {
+        if (status === 429) {
           throw new RateLimitError(
             "Gemini-Tageslimit erreicht. Bitte spaeter erneut versuchen."
+          );
+        }
+        if (isRetryable) {
+          throw new GeminiUnavailableError(
+            "Gemini ist gerade ueberlastet. Bitte in ein paar Minuten erneut versuchen."
           );
         }
         throw err;
@@ -210,4 +218,4 @@ Die Begruendung ist genau ein Satz auf Deutsch.`;
     .filter((outfit) => outfit.item_ids.length > 0);
 }
 
-export { RateLimitError };
+export { RateLimitError, GeminiUnavailableError };

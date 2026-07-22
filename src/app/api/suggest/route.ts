@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSql, DEFAULT_USER_ID } from "@/lib/db";
 import { getCurrentWeather } from "@/lib/weather";
-import { suggestOutfits, RateLimitError, type OutfitCandidate } from "@/lib/gemini";
+import {
+  suggestOutfits,
+  RateLimitError,
+  GeminiUnavailableError,
+  type OutfitCandidate,
+} from "@/lib/gemini";
 import { ANLAESSE, type Anlass, type Item, type Outfit } from "@/lib/types";
 
 const ANLASS_ZU_FORMALITAET: Record<Anlass, number> = {
@@ -78,6 +83,9 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     if (err instanceof RateLimitError) {
       return NextResponse.json({ error: err.message }, { status: 429 });
+    }
+    if (err instanceof GeminiUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
     }
     throw err;
   }

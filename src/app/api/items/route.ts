@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
 import { getSql, DEFAULT_USER_ID } from "@/lib/db";
-import { analyzeItem, RateLimitError } from "@/lib/gemini";
+import { analyzeItem, RateLimitError, GeminiUnavailableError } from "@/lib/gemini";
 import type { Item } from "@/lib/types";
 
 export async function GET() {
@@ -41,6 +41,9 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     if (err instanceof RateLimitError) {
       return NextResponse.json({ error: err.message }, { status: 429 });
+    }
+    if (err instanceof GeminiUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
     }
     throw err;
   }
