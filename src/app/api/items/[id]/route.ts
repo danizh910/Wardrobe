@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireSession } from "@/lib/auth";
 import { getSql, DEFAULT_USER_ID } from "@/lib/db";
 import type { Item } from "@/lib/types";
 
@@ -6,6 +7,8 @@ export async function PATCH(
   request: NextRequest,
   ctx: RouteContext<"/api/items/[id]">
 ) {
+  const denied = await requireSession();
+  if (denied) return denied;
   const { id } = await ctx.params;
   const body = (await request.json()) as Partial<Item>;
 
@@ -36,6 +39,8 @@ export async function DELETE(
   _request: NextRequest,
   ctx: RouteContext<"/api/items/[id]">
 ) {
+  const denied = await requireSession();
+  if (denied) return denied;
   const { id } = await ctx.params;
   const sql = getSql();
   const [item] = (await sql`

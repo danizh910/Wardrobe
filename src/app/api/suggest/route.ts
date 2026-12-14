@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireSession } from "@/lib/auth";
 import { getSql, DEFAULT_USER_ID } from "@/lib/db";
 import { getCurrentWeather } from "@/lib/weather";
 import {
@@ -26,6 +27,8 @@ function temperaturZuWaermegrad(temp: number): number {
 }
 
 export async function POST(request: NextRequest) {
+  const denied = await requireSession();
+  if (denied) return denied;
   const body = (await request.json().catch(() => ({}))) as { anlass?: string };
   const anlass = body.anlass as Anlass | undefined;
 
